@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secure Asset Vault</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="auth-page">
+
+  <div class="auth-container">
+
+    <div class="auth-logo">
+      <span class="logo-icon">🔐</span>
+      <h1>Secure Asset<span style="color:var(--green)"> Vault</span></h1>
+      <p class="tagline">AES-256 Encrypted File Vault</p>
+    </div>
+
+    <div class="auth-card">
+
+      <div class="tab-switcher">
+        <button class="tab-btn active" onclick="switchTab('login')">[ LOGIN ]</button>
+        <button class="tab-btn" onclick="switchTab('register')">[ REGISTER ]</button>
+      </div>
+
+
+      <div id="panel-login" class="tab-panel active">
+        <div class="form-group">
+          <label><span>></span> Username</label>
+          <input type="text" id="login-username" placeholder="enter_username" autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label><span>></span> Password</label>
+          <input type="password" id="login-password" placeholder="••••••••••••" autocomplete="current-password" />
+        </div>
+        <button class="btn btn-primary" id="login-btn" onclick="handleLogin()">
+          AUTHENTICATE →
+        </button>
+        <div class="alert alert-error" id="login-error"></div>
+      </div>
+
+      <!-- Register Panel -->
+      <div id="panel-register" class="tab-panel">
+        <div class="form-group">
+          <label><span>></span> Username</label>
+          <input type="text" id="reg-username" placeholder="choose_username" autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label><span>></span> Password</label>
+          <input type="password" id="reg-password" placeholder="min. 6 characters" autocomplete="new-password" />
+        </div>
+        <div class="form-group">
+          <label><span>></span> Confirm Password</label>
+          <input type="password" id="reg-confirm" placeholder="repeat password" autocomplete="new-password" />
+        </div>
+        <button class="btn btn-primary" id="reg-btn" onclick="handleRegister()">
+
+        </button>
+        <div class="alert" id="reg-alert"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>

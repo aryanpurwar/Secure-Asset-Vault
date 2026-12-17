@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secure Asset Vault — Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="dashboard-page">
+
+
+  <header class="header">
+    <div class="header-logo">
+      <span class="lock-icon">🔐</span>
+      Secure Asset<span style="color:var(--green)">Vault</span>
+    </div>
+    <div class="header-right">
+      <div class="user-badge">
+        <span class="dot"></span>
+        <span id="header-username">—</span>
+      </div>
+      <button class="btn btn-ghost" onclick="logout()">LOGOUT</button>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <div class="stats-bar">
+      <div class="stat-card">
+        <div class="stat-label">Total Files</div>
+        <div class="stat-value" id="stat-total">0</div>
+      </div>
+      <div class="stat-card" style="--cyan:var(--green);--glow-cyan:var(--glow-green)">
+        <div class="stat-label">Encrypted</div>
+        <div class="stat-value" style="color:var(--green);text-shadow:var(--glow-green)" id="stat-enc">0</div>
+      </div>
+      <div class="stat-card" style="--cyan:var(--yellow)">
+        <div class="stat-label">Total Size</div>
+        <div class="stat-value" style="color:var(--yellow)" id="stat-size">0 B</div>
+      </div>
+    </div>
+
+
+    <div class="section">
+      <div class="section-header">
+        <span class="section-title">// UPLOAD & ENCRYPT FILE</span>
+      </div>
+      <div class="section-body">
+        <div class="drop-zone" id="drop-zone">
+          <input type="file" id="file-input" onchange="onFileSelect(event)" />
+          <span class="dz-icon">📂</span>
+          <div class="dz-label">DROP FILE HERE OR CLICK TO BROWSE</div>
+          <div class="dz-hint">File will be encrypted with AES-256-CTR</div>
+          <div class="selected-file" id="selected-file-name"></div>
+        </div>
+
+        <div class="progress-container" id="progress-container">
+          <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+        </div>
+
+        <div style="display:flex; gap:0.8rem; margin-top:1rem; align-items:center; flex-wrap:wrap;">
+          <button class="btn btn-green" id="upload-btn" onclick="uploadFile()">
+            ENCRYPT & UPLOAD
+          </button>
+          <div class="alert alert-error" id="upload-error" style="margin:0;flex:1;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <span class="section-title">// DECRYPT WITH SECRET KEY</span>
+      </div>
+      <div class="section-body">
+        <div class="verify-row">
+          <div class="form-group">
+            <label><span>></span> Secret Key</label>
+            <input type="text" id="verify-key-input" placeholder="paste your 64-char secret key..." />
+          </div>
+          <button class="btn btn-primary" style="margin-top:1.5rem;" onclick="verifyAndDownload()">
+            DECRYPT & DOWNLOAD
+          </button>
+        </div>
+        <div class="alert" id="verify-alert" style="margin-top:0.8rem;"></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <span class="section-title">// ENCRYPTED VAULT</span>
+        <button class="btn btn-ghost" onclick="loadFiles()" style="font-size:0.65rem;padding:0.3rem 0.7rem;">
+          REFRESH
+        </button>
+      </div>
+      <div id="file-list-container">
+        <div class="empty-state">
+          <div class="empty-icon">🗄️</div>
+          <p>Loading vault...</p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <div class="modal-overlay" id="key-modal">
+    <div class="modal">
+      <div class="modal-title">⚠ ENCRYPTION COMPLETE — SAVE YOUR KEY</div>
+      <p style="font-size:0.75rem;color:var(--text-dim);margin-bottom:0.8rem;font-family:var(--mono)">
+        This key is shown ONCE. Without it, your file cannot be decrypted.
+      </p>
+      <div class="key-display" id="modal-key" onclick="copyKey(this)">
+        <span id="modal-key-text"></span>
+        <span class="copy-hint">CLICK TO COPY</span>
+      </div>
+      <div class="key-warning">
+        ⚠ Store this key in a password manager or safe location. It will not be shown again.
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" onclick="copyKey(document.getElementById('modal-key'))">COPY KEY</button>
+        <button class="btn btn-green" onclick="closeModal()">I SAVED MY KEY ✓</button>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
